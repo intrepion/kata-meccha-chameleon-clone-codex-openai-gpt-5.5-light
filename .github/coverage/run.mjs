@@ -51,6 +51,7 @@ try {
  }
  console.log('TOTAL',totals.lines.covered+'/'+totals.lines.total,totals.branches.covered+'/'+totals.branches.total);
  if(measured.files().length!==scope.length)throw Error('Browser did not return coverage');
+ if(process.env.COVERAGE_OUTPUT)fs.writeFileSync(process.env.COVERAGE_OUTPUT,JSON.stringify(measured.toJSON()));
 } finally {
  fs.rmSync(cases,{recursive:true,force:true});
  fs.rmSync(tmp,{recursive:true,force:true});
